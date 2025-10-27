@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 12 Maths Finals Study Plan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #667eea;
+            --primary-dark: #5a67d8;
+            --secondary: #f56565;
+            --success: #48bb78;
+            --warning: #ed8936;
+            --info: #4299e1;
+            --dark: #2d3748;
+            --light: #f7fafc;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --shadow-hover: 0 15px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,112C1248,107,1344,117,1392,122.7L1440,128L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: all 0.3s ease;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .stat-icon {
+            font-size: 2rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-info p {
+            font-size: 0.9rem;
+            color: #718096;
+        }
+
+        .day-container {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .day-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .day-container:hover::before {
+            width: 8px;
+        }
+
+        .day-container:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .day-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .day-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .day-date {
+            font-size: 1rem;
+            color: #718096;
+            background: #f7fafc;
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .time-slot {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 4px solid var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .time-slot:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .time-header {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.1rem;
+        }
+
+        .task-list {
+            list-style-type: none;
+            padding-left: 10px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .task-item:hover {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .task-checkbox {
+            width: 20px;
+            height: 20px;
+            margin-right: 12px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--primary);
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 0.95rem;
+            color: #4a5568;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        .task-text:hover {
+            color: var(--primary);
+        }
+
+        .task-checkbox:checked + .task-text {
+            text-decoration: line-through;
+            color: #a0aec0;
+        }
+
+        .goal {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 15px;
+            border-radius: 12px;
+            margin-top: 20px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .goal::before {
+            content: '🎯';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 2rem;
+            opacity: 0.3;
+        }
+
+        .goal-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .progress-container {
+            margin-top: 15px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            height: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: var(--gradient);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 5px;
+            font-size: 0.85rem;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        .summary-button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .summary-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .summary-button:active {
+            transform: translateY(0);
+        }
+
+        .exam-day {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffeaa7 100%);
+            border: 2px solid #fdcb6e;
+        }
+
+        .exam-day .day-title {
+            color: #f39c12;
+        }
+
+        .exam-day::before {
+            background: linear-gradient(135deg, #f39c12 0%, #e17055 100%);
+        }
+
+        .floating-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: var(--gradient);
+            color: white;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+
+        .floating-button:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+        }
+
+        .celebration {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 5rem;
+            animation: celebrate 1s ease;
+            pointer-events: none;
+            z-index: 2000;
+        }
+
+        @keyframes celebrate {
+            0% { transform: translate(-50%, -50%) scale(0) rotate(0deg); opacity: 1; }
+            50% { transform: translate(-50%, -50%) scale(1.2) rotate(180deg); }
+            100% { transform: translate(-50%, -50%) scale(0) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .day-header { flex-direction: column; gap: 10px; }
+            .stats-bar { flex-direction: column; }
+            .stat-card { min-width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1><i class="fas fa-graduation-cap"></i> Grade 12 Maths Finals Study Plan</h1>
+        
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-calendar-check"></i></div>
+                <div class="stat-info">
+                    <h3 id="total-days">8</h3>
+                    <p>Study Days</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-tasks"></i></div>
+                <div class="stat-info">
+                    <h3 id="total-tasks">0</h3>
+                    <p>Total Tasks</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+                <div class="stat-info">
+                    <h3 id="completed-tasks">0</h3>
+                    <p>Completed</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon"><i class="fas fa-percentage"></i></div>
+                <div class="stat-info">
+                    <h3 id="overall-progress">0%</h3>
+                    <p>Overall Progress</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- MONDAY -->
+        <div class="day-container">
+            <div class="day-header">
+                <div class="day-title">
+                    <span>🧩</span>
+                    <span>Functions & Graphs Foundation (Paper 1)</span>
+                </div>
+                <div class="day-date">MONDAY (Oct 27)</div>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-clock"></i>
+                    <span>4:00 – 4:45 PM — Understanding Functions</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-1-1">
+                        <label for="mon-1-1" class="task-text">Watch summary video: "Functions Grade 12 | Mind the Gap"</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-1-2">
+                        <label for="mon-1-2" class="task-text">Study: Domain and range</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-1-3">
+                        <label for="mon-1-3" class="task-text">Study: Intercepts (x- and y-)</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-1-4">
+                        <label for="mon-1-4" class="task-text">Study: Turning points and symmetry</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-1-5">
+                        <label for="mon-1-5" class="task-text">Study: Increasing/decreasing functions</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-1-6">
+                        <label for="mon-1-6" class="task-text">Draw sketches: Parabola y=ax²+bx+c</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-1-7">
+                        <label for="mon-1-7" class="task-text">Draw sketches: Hyperbola y=a/x+q</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-1-8">
+                        <label for="mon-1-8" class="task-text">Draw sketches: Exponential y=a·b^x+q</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-1-9">
+                        <label for="mon-1-9" class="task-text">Draw sketches: Straight line y=mx+c</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-pencil-alt"></i>
+                    <span>4:45 – 5:30 PM — Applying Knowledge</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-2-1">
+                        <label for="mon-2-1" class="task-text">Practice 5–6 past paper function questions</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-2-2">
+                        <label for="mon-2-2" class="task-text">Identify graph types</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-2-3">
+                        <label for="mon-2-3" class="task-text">Find intercepts and asymptotes</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-2-4">
+                        <label for="mon-2-4" class="task-text">Describe transformations (shifts, reflections)</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-2-5">
+                        <label for="mon-2-5" class="task-text">Use 2019–2023 NSC Paper 1 Question 1–2</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-equals"></i>
+                    <span>5:30 – 6:15 PM — Equations & Inequalities</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-3-1">
+                        <label for="mon-3-1" class="task-text">Revise: Solving quadratic equations</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-3-2">
+                        <label for="mon-3-2" class="task-text">Revise: Solving simultaneous equations</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-3-3">
+                        <label for="mon-3-3" class="task-text">Revise: Solving inequalities</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-3-4">
+                        <label for="mon-3-4" class="task-text">Practice 5 short questions</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>6:15 – 7:00 PM — Review & Quick Test</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-4-1">
+                        <label for="mon-4-1" class="task-text">Write 1-page summary: Types of functions</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-4-2">
+                        <label for="mon-4-2" class="task-text">Write 1-page summary: Domain/range methods</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-4-3">
+                        <label for="mon-4-3" class="task-text">Write 1-page summary: Transformation rules</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon-4-4">
+                        <label for="mon-4-4" class="task-text">Do 1 full past exam question</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="goal">
+                <div class="goal-title">✅ Goal:</div>
+                <div>Understand and interpret any function question you see</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="mon-progress"></div>
+            </div>
+            <div class="progress-text" id="mon-progress-text">0% Complete</div>
+            <button class="summary-button" onclick="updateProgress('mon')">
+                <i class="fas fa-sync-alt"></i> Update Progress
+            </button>
+        </div>
+        
+        <!-- TUESDAY -->
+        <div class="day-container">
+            <div class="day-header">
+                <div class="day-title">
+                    <span>🔢</span>
+                    <span>Calculus Mastery (Paper 1)</span>
+                </div>
+                <div class="day-date">TUESDAY (Oct 28)</div>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-book"></i>
+                    <span>4:00 – 4:45 PM — Basics & Rules</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-1-1">
+                        <label for="tue-1-1" class="task-text">Revise: What a derivative is (rate of change)</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-1-2">
+                        <label for="tue-1-2" class="task-text">Revise: First principles definition</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-1-3">
+                        <label for="tue-1-3" class="task-text">Revise: Power rule</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-1-4">
+                        <label for="tue-1-4" class="task-text">Revise: Sum/difference rule</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-1-5">
+                        <label for="tue-1-5" class="task-text">Revise: Constant multiple rule</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-1-6">
+                        <label for="tue-1-6" class="task-text">Revise: Product and quotient rules</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-1-7">
+                        <label for="tue-1-7" class="task-text">Revise: Trig derivatives (sin, cos, tan)</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-1-8">
+                        <label for="tue-1-8" class="task-text">Work through textbook examples</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-chart-line"></i>
+                    <span>4:45 – 5:30 PM — Applications of Derivatives</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-2-1">
+                        <label for="tue-2-1" class="task-text">Learn: Find turning points</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-2-2">
+                        <label for="tue-2-2" class="task-text">Learn: Determine max/min (second derivative)</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-2-3">
+                        <label for="tue-2-3" class="task-text">Learn: Find increasing/decreasing intervals</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-2-4">
+                        <label for="tue-2-4" class="task-text">Learn: Sketch graphs using derivatives</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-2-5">
+                        <label for="tue-2-5" class="task-text">Practice 2 past paper questions</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-rocket"></i>
+                    <span>5:30 – 6:15 PM — Optimization & Rate of Change</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-3-1">
+                        <label for="tue-3-1" class="task-text">Revise: Word problems (max/min)</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-3-2">
+                        <label for="tue-3-2" class="task-text">Revise: Rate of change problems</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-3-3">
+                        <label for="tue-3-3" class="task-text">Practice 2 exam questions</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-stopwatch"></i>
+                    <span>6:15 – 7:00 PM — Exam Simulation</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="tue-4-1">
+                        <label for="tue-4-1" class="task-text">Timed: 1 full Calculus question (45 min)</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="goal">
+                <div class="goal-title">✅ Goal:</div>
+                <div>Confidently find turning points, describe shape, and sketch graphs</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="tue-progress"></div>
+            </div>
+            <div class="progress-text" id="tue-progress-text">0% Complete</div>
+            <button class="summary-button" onclick="updateProgress('tue')">
+                <i class="fas fa-sync-alt"></i> Update Progress
+            </button>
+        </div>
+        
+        <!-- WEDNESDAY -->
+        <div class="day-container">
+            <div class="day-header">
+                <div class="day-title">
+                    <span>📈</span>
+                    <span>Numbers, Patterns, Logs & Financial Maths</span>
+                </div>
+                <div class="day-date">WEDNESDAY (Oct 29)</div>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-sort-numeric-up"></i>
+                    <span>4:00 – 4:45 PM — Sequences & Series</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-1-1">
+                        <label for="wed-1-1" class="task-text">Revise: Arithmetic sequence Tₙ=a+(n−1)d</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-1-2">
+                        <label for="wed-1-2" class="task-text">Revise: Geometric sequence Tₙ=arⁿ⁻¹</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-1-3">
+                        <label for="wed-1-3" class="task-text">Revise: Arithmetic sum Sₙ=n/2(2a+(n−1)d)</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-1-4">
+                        <label for="wed-1-4" class="task-text">Revise: Geometric sum Sₙ=a(rⁿ−1)/(r−1)</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-1-5">
+                        <label for="wed-1-5" class="task-text">Practice 3–4 past questions</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-superscript"></i>
+                    <span>4:45 – 5:30 PM — Exponents & Logarithms</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-2-1">
+                        <label for="wed-2-1" class="task-text">Revise: Laws of exponents and logs</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-2-2">
+                        <label for="wed-2-2" class="task-text">Revise: Converting between forms</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-2-3">
+                        <label for="wed-2-3" class="task-text">Solve: 2ˣ⁺¹=8 and log₃(x)=4</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-2-4">
+                        <label for="wed-2-4" class="task-text">Practice 3–5 exam-style questions</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-dollar-sign"></i>
+                    <span>5:30 – 6:15 PM — Financial Maths</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-3-1">
+                        <label for="wed-3-1" class="task-text">Learn: Compound interest A=P(1+i)ⁿ</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-3-2">
+                        <label for="wed-3-2" class="task-text">Learn: Depreciation A=P(1−i)ⁿ</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-3-3">
+                        <label for="wed-3-3" class="task-text">Learn: Growth and decay problems</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-3-4">
+                        <label for="wed-3-4" class="task-text">Practice 3 questions (compound, depreciation, annuity)</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-file-alt"></i>
+                    <span>6:15 – 7:00 PM — Mini Paper 1 Practice</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="wed-4-1">
+                        <label for="wed-4-1" class="task-text">Do 1 short question from each topic</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="goal">
+                <div class="goal-title">✅ Goal:</div>
+                <div>Be comfortable with all non-calculus content</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="wed-progress"></div>
+            </div>
+            <div class="progress-text" id="wed-progress-text">0% Complete</div>
+            <button class="summary-button" onclick="updateProgress('wed')">
+                <i class="fas fa-sync-alt"></i> Update Progress
+            </button>
+        </div>
+        
+        <!-- THURSDAY -->
+        <div class="day-container">
+            <div class="day-header">
+                <div class="day-title">
+                    <span>📚</span>
+                    <span>Final Paper 1 Prep + Mock Practice</span>
+                </div>
+                <div class="day-date">THURSDAY (Oct 30)</div>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-search"></i>
+                    <span>4:00 – 5:00 PM — Review Weak Areas</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="thu-1-1">
+                        <label for="thu-1-1" class="task-text">Go through mistakes from earlier in the week</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="thu-1-2">
+                        <label for="thu-1-2" class="task-text">Rewatch confusing topics</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="thu-1-3">
+                        <label for="thu-1-3" class="task-text">Perfect your formula sheet</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span>5:00 – 6:00 PM — Timed Practice</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="thu-2-1">
+                        <label for="thu-2-1" class="task-text">Complete past Paper 1 (2019–2023) in 1 hour</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="thu-2-2">
+                        <label for="thu-2-2" class="task-text">Focus on accuracy and showing work</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-sticky-note"></i>
+                    <span>6:00 – 7:00 PM — Cheat Sheet + Chill Study</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="thu-3-1">
+                        <label for="thu-3-1" class="task-text">Summarize: Derivatives formulas</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="thu-3-2">
+                        <label for="thu-3-2" class="task-text">Summarize: Function forms</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="thu-3-3">
+                        <label for="thu-3-3" class="task-text">Summarize: Sequences & series</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="thu-3-4">
+                        <label for="thu-3-4" class="task-text">Summarize: Financial maths</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="thu-3-5">
+                        <label for="thu-3-5" class="task-text">Read over sheet before sleeping</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="goal">
+                <div class="goal-title">✅ Goal:</div>
+                <div>Calm confidence and clear memory</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="thu-progress"></div>
+            </div>
+            <div class="progress-text" id="thu-progress-text">0% Complete</div>
+            <button class="summary-button" onclick="updateProgress('thu')">
+                <i class="fas fa-sync-alt"></i> Update Progress
+            </button>
+        </div>
+        
+        <!-- FRIDAY -->
+        <div class="day-container exam-day">
+            <div class="day-header">
+                <div class="day-title">
+                    <span>✏️</span>
+                    <span>PAPER 1 EXAM</span>
+                </div>
+                <div class="day-date">FRIDAY (Oct 31)</div>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-sun"></i>
+                    <span>7:00 – 8:00 AM — Light Review</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="fri-1-1">
+                        <label for="fri-1-1" class="task-text">Read your cheat sheet</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="fri-1-2">
+                        <label for="fri-1-2" class="task-text">Re-solve one easy derivative and sequence</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="fri-1-3">
+                        <label for="fri-1-3" class="task-text">Stretch, hydrate, deep breath</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-trophy"></i>
+                    <span>9:00 AM — PAPER 1 EXAM</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="fri-2-1">
+                        <label for="fri-2-1" class="task-text">Show every step. Write clear reasons. Keep working!</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="fri-progress"></div>
+            </div>
+            <div class="progress-text" id="fri-progress-text">0% Complete</div>
+            <button class="summary-button" onclick="updateProgress('fri')">
+                <i class="fas fa-sync-alt"></i> Update Progress
+            </button>
+        </div>
+        
+        <!-- SATURDAY -->
+        <div class="day-container">
+            <div class="day-header">
+                <div class="day-title">
+                    <span>🧮</span>
+                    <span>Start Paper 2 Prep (Trig Focus)</span>
+                </div>
+                <div class="day-date">SATURDAY (Nov 1)</div>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-calculator"></i>
+                    <span>4:00 – 4:45 PM — Trig Basics</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sat-1-1">
+                        <label for="sat-1-1" class="task-text">Revise: Special angles (30°, 45°, 60°)</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sat-1-2">
+                        <label for="sat-1-2" class="task-text">Revise: Reduction formulas</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sat-1-3">
+                        <label for="sat-1-3" class="task-text">Revise: Identities sin²x+cos²x=1, tanx=sinx/cosx</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sat-1-4">
+                        <label for="sat-1-4" class="task-text">Practice simplifying trig expressions</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-square-root-alt"></i>
+                    <span>4:45 – 5:30 PM — Trig Equations</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sat-2-1">
+                        <label for="sat-2-1" class="task-text">Solve: sin(2x)=1/2</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sat-2-2">
+                        <label for="sat-2-2" class="task-text">Solve: tan(x+30°)=1</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sat-2-3">
+                        <label for="sat-2-3" class="task-text">Solve: 2sin²x−1=0</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sat-2-4">
+                        <label for="sat-2-4" class="task-text">Work through 4–5 exam questions</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-wave-square"></i>
+                    <span>5:30 – 6:15 PM — Trig Graphs</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sat-3-1">
+                        <label for="sat-3-1" class="task-text">Sketch and describe sin, cos, tan graphs</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sat-3-2">
+                        <label for="sat-3-2" class="task-text">Learn amplitude, period, phase shift</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-list"></i>
+                    <span>6:15 – 7:00 PM — Quick Review</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sat-4-1">
+                        <label for="sat-4-1" class="task-text">Create your trig formula sheet</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="goal">
+                <div class="goal-title">✅ Goal:</div>
+                <div>Be confident with all trig questions</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="sat-progress"></div>
+            </div>
+            <div class="progress-text" id="sat-progress-text">0% Complete</div>
+            <button class="summary-button" onclick="updateProgress('sat')">
+                <i class="fas fa-sync-alt"></i> Update Progress
+            </button>
+        </div>
+        
+        <!-- SUNDAY -->
+        <div class="day-container">
+            <div class="day-header">
+                <div class="day-title">
+                    <span>📏</span>
+                    <span>Analytical Geometry, Probability & Revision</span>
+                </div>
+                <div class="day-date">SUNDAY (Nov 2)</div>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-project-diagram"></i>
+                    <span>4:00 – 4:45 PM — Analytical Geometry</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sun-1-1">
+                        <label for="sun-1-1" class="task-text">Revise: Gradient, midpoint, distance</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sun-1-2">
+                        <label for="sun-1-2" class="task-text">Revise: Equation of line</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sun-1-3">
+                        <label for="sun-1-3" class="task-text">Revise: Equation of a circle</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sun-1-4">
+                        <label for="sun-1-4" class="task-text">Practice 2–3 full questions</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-shapes"></i>
+                    <span>4:45 – 5:30 PM — Geometry (Theorems & Reasons)</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sun-2-1">
+                        <label for="sun-2-1" class="task-text">Revise: Tangent–radius, chord–tangent, angles in same segment</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sun-2-2">
+                        <label for="sun-2-2" class="task-text">Practice naming reasons properly</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-chart-pie"></i>
+                    <span>5:30 – 6:15 PM — Probability & Statistics</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sun-3-1">
+                        <label for="sun-3-1" class="task-text">Revise: Mutually exclusive / independent events</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sun-3-2">
+                        <label for="sun-3-2" class="task-text">Revise: Venn diagrams</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sun-3-3">
+                        <label for="sun-3-3" class="task-text">Revise: Mean, median, mode, standard deviation</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sun-3-4">
+                        <label for="sun-3-4" class="task-text">Do 2 exam-style data questions</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-book-open"></i>
+                    <span>6:15 – 7:00 PM — Paper 2 Summary</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="sun-4-1">
+                        <label for="sun-4-1" class="task-text">Review all formulas and theorems</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="goal">
+                <div class="goal-title">✅ Goal:</div>
+                <div>Full Paper 2 recall and readiness</div>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="sun-progress"></div>
+            </div>
+            <div class="progress-text" id="sun-progress-text">0% Complete</div>
+            <button class="summary-button" onclick="updateProgress('sun')">
+                <i class="fas fa-sync-alt"></i> Update Progress
+            </button>
+        </div>
+        
+        <!-- MONDAY (Paper 2) -->
+        <div class="day-container exam-day">
+            <div class="day-header">
+                <div class="day-title">
+                    <span>🧠</span>
+                    <span>PAPER 2 EXAM</span>
+                </div>
+                <div class="day-date">MONDAY (Nov 3)</div>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-coffee"></i>
+                    <span>7:00 – 8:00 AM — Light Review</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon2-1-1">
+                        <label for="mon2-1-1" class="task-text">Review geometry theorems + trig formulas</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon2-1-2">
+                        <label for="mon2-1-2" class="task-text">No cramming - just refresh and relax</label>
+                    </li>
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon2-1-3">
+                        <label for="mon2-1-3" class="task-text">Snack, stretch, visualize success</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="time-slot">
+                <div class="time-header">
+                    <i class="fas fa-medal"></i>
+                    <span>9:00 AM — PAPER 2 EXAM</span>
+                </div>
+                <ul class="task-list">
+                    <li class="task-item">
+                        <input type="checkbox" class="task-checkbox" id="mon2-2-1">
+                        <label for="mon2-2-1" class="task-text">Label diagrams, write reasons, stay calm!</label>
+                    </li>
+                </ul>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="mon2-progress"></div>
+            </div>
+            <div class="progress-text" id="mon2-progress-text">0% Complete</div>
+            <button class="summary-button" onclick="updateProgress('mon2')">
+                <i class="fas fa-sync-alt"></i> Update Progress
+            </button>
+        </div>
+    </div>
+    
+    <button class="floating-button" onclick="resetAllProgress()">
+        <i class="fas fa-redo"></i>
+    </button>
+    
+    <script>
+        // Initialize statistics
+        function initializeStats() {
+            const allCheckboxes = document.querySelectorAll('.task-checkbox');
+            document.getElementById('total-tasks').textContent = allCheckboxes.length;
+        }
+        
+        // Function to update progress bars
+        function updateProgress(day) {
+            const checkboxes = document.querySelectorAll(`input[type="checkbox"][id^="${day}-"]`);
+            const progressBar = document.getElementById(`${day}-progress`);
+            const progressText = document.getElementById(`${day}-progress-text`);
+            
+            let checkedCount = 0;
+            checkboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    checkedCount++;
+                }
+            });
+            
+            const percentage = Math.round((checkedCount / checkboxes.length) * 100);
+            progressBar.style.width = `${percentage}%`;
+            progressText.textContent = `${percentage}% Complete`;
+            
+            // Save progress to localStorage
+            localStorage.setItem(`${day}-progress`, percentage);
+            
+            // Save individual checkbox states
+            checkboxes.forEach(checkbox => {
+                localStorage.setItem(checkbox.id, checkbox.checked);
+            });
+            
+            // Update overall statistics
+            updateOverallStats();
+            
+            // Celebration animation for 100%
+            if (percentage === 100) {
+                celebrate();
+            }
+        }
+        
+        // Function to update overall statistics
+        function updateOverallStats() {
+            const allCheckboxes = document.querySelectorAll('.task-checkbox');
+            let checkedCount = 0;
+            
+            allCheckboxes.forEach(checkbox => {
+                if (checkbox.checked) {
+                    checkedCount++;
+                }
+            });
+            
+            const percentage = Math.round((checkedCount / allCheckboxes.length) * 100);
+            document.getElementById('completed-tasks').textContent = checkedCount;
+            document.getElementById('overall-progress').textContent = `${percentage}%`;
+        }
+        
+        // Function to load saved progress
+        function loadProgress() {
+            const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun', 'mon2'];
+            
+            days.forEach(day => {
+                const checkboxes = document.querySelectorAll(`input[type="checkbox"][id^="${day}-"]`);
+                const progressBar = document.getElementById(`${day}-progress`);
+                const progressText = document.getElementById(`${day}-progress-text`);
+                
+                // Load checkbox states
+                checkboxes.forEach(checkbox => {
+                    const savedState = localStorage.getItem(checkbox.id);
+                    if (savedState !== null) {
+                        checkbox.checked = savedState === 'true';
+                    }
+                });
+                
+                // Load progress bar
+                const savedProgress = localStorage.getItem(`${day}-progress`);
+                if (savedProgress !== null) {
+                    progressBar.style.width = `${savedProgress}%`;
+                    progressText.textContent = `${savedProgress}% Complete`;
+                }
+            });
+            
+            updateOverallStats();
+        }
+        
+        // Function to reset all progress
+        function resetAllProgress() {
+            if (confirm('Are you sure you want to reset all progress?')) {
+                const allCheckboxes = document.querySelectorAll('.task-checkbox');
+                allCheckboxes.forEach(checkbox => {
+                    checkbox.checked = false;
+                    localStorage.removeItem(checkbox.id);
+                });
+                
+                const days = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun', 'mon2'];
+                days.forEach(day => {
+                    localStorage.removeItem(`${day}-progress`);
+                    const progressBar = document.getElementById(`${day}-progress`);
+                    const progressText = document.getElementById(`${day}-progress-text`);
+                    progressBar.style.width = '0%';
+                    progressText.textContent = '0% Complete';
+                });
+                
+                updateOverallStats();
+            }
+        }
+        
+        // Celebration animation
+        function celebrate() {
+            const celebration = document.createElement('div');
+            celebration.className = 'celebration';
+            celebration.innerHTML = '🎉';
+            document.body.appendChild(celebration);
+            
+            setTimeout(() => {
+                celebration.remove();
+            }, 1000);
+        }
+        
+        // Add click event to task labels for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            const taskLabels = document.querySelectorAll('.task-text');
+            taskLabels.forEach(label => {
+                label.addEventListener('click', function() {
+                    const checkbox = this.previousElementSibling;
+                    checkbox.checked = !checkbox.checked;
+                    const dayId = checkbox.id.split('-')[0];
+                    updateProgress(dayId);
+                });
+            });
+            
+            // Initialize
+            initializeStats();
+            loadProgress();
+        });
+    </script>
+</body>
+</html>
